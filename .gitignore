@@ -1,7 +1,8 @@
 __pycache__/
-*.pyc
+*.py[cod]
 .env
 .venv/
-Pipfile.lock
-server/instance/
-
+venv/
+instance/
+*.db
+.pytest_cache/
