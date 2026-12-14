@@ -2,12 +2,20 @@
 from marshmallow import Schema, fields, validate
 
 
+# ==========================================
+# WORKOUT SUMMARY SCHEMA
+# ==========================================
+
 class WorkoutSummarySchema(Schema):
     id = fields.Int(dump_only=True)
     date = fields.Date()
     duration_minutes = fields.Int()
     notes = fields.Str(allow_none=True)
 
+
+# ==========================================
+# EXERCISE SCHEMA
+# ==========================================
 
 class ExerciseSchema(Schema):
     id = fields.Int(dump_only=True)
@@ -20,10 +28,13 @@ class ExerciseSchema(Schema):
     category = fields.Str(
         required=True,
         validate=validate.OneOf([
-            "Strength",
-            "Cardio",
-            "Flexibility",
-            "Balance"
+            "Kenyan Athletics",
+            "Rope Training",
+            "Team Sports",
+            "Traditional Dance",
+            "Traditional Fitness",
+            "Outdoor Fitness",
+            "Functional Fitness"
         ])
     )
 
@@ -35,6 +46,10 @@ class ExerciseSchema(Schema):
         dump_only=True
     )
 
+
+# ==========================================
+# WORKOUT EXERCISE SCHEMA
+# ==========================================
 
 class WorkoutExerciseSchema(Schema):
     id = fields.Int(dump_only=True)
@@ -62,6 +77,10 @@ class WorkoutExerciseSchema(Schema):
         dump_only=True
     )
 
+
+# ==========================================
+# WORKOUT SCHEMA
+# ==========================================
 
 class WorkoutSchema(Schema):
     id = fields.Int(dump_only=True)
